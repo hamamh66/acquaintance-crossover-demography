@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software using its Zenodo DOI."
+title: "Acquaintance formation and mortality in eight European countries, 2005–2006: Crossover models and replication software"
+authors:
+  - family-names: Hamam
+    given-names: Habib
+version: 1.0.0
+date-released: 2026-12-24
+doi: 10.5281/zenodo.25590128
+license: MIT
+repository-code: https://github.com/hamamh66/acquaintance-crossover-demography
