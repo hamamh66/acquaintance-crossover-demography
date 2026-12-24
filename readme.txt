@@ -1,6 +1,23 @@
 # Acquaintance formation and mortality
 
-Habib Hamam • Version 1.2.0 • [Zenodo](https://doi.org/10.5281/zenodo.25614411)
+Habib Hamam • Version 1.3.0 • [Zenodo](https://doi.org/10.5281/zenodo.25615915)
+
+## Mortality adjustments across contact surveys (manuscript Version 5)
+
+Quick replication from aggregate values
+Unzip in a fresh directory. With Python 3.12 and NumPy 2 installed, run
+python3 transfer.py
+Compare with results.txt. No survey microdata or internet access is needed.
+ages.npz has labels in row and column order, T (original ages), adult (median ages conditional on survival to 20), rate (common rates), mix (common conditional age distributions), long (15+ minutes) and boot (1000 paired matrices with NaN for nonpassage). Units are years. table_external.csv is from reference.zip in the underlying software. The pooled median constant comes from results_mechanism.json in that archive.
+
+Reading results
+First matrix = Table 1. The extreme pair is zero-indexed. The following six lines match Table 2 in order (tasks, MAE, RMS, max absolute, count above one). Matched uses the diagonal start. T, mix, rate and long show missing counts and the four columns of Table 3. Bootstrap arrays give percentiles 2.5, 50 and 97.5 in that column order, followed by count above 0.5 for the maximum. Final survey triples match Table 4. The final line gives the cycle bound, maximising cycle and consistent index.
+
+Regeneration of the European matrices
+
+Use the included DR_Crossovers.ipynb unchanged. Install requirements as below. Leave MC_QUICK unset and run `python runsub.py` then `python transfer.py` from this folder. The driver uses selected notebook cells and cross.py. It regenerates ages.npz, including 1,000 paired draws. For offline use set MC_DATA_DIR as below. The four later studies are supplied as aggregate inputs in table_external.csv and can be regenerated with the full notebook.
+
+## Earlier analyses
 
 This software estimates when deaths first outnumber survivors among lifetime acquaintances. It separates cohort timing from observer survival, simulates individual first passage and evaluates the stability of group comparisons under bounded errors. The extended analyses include an explanation of where the crossover falls: a median representation based on the age gap at first meeting, four further contact surveys, 1,180 national mortality schedules, the influence of a single encounter, the components of group differences, contact types and individual lives by sex. The models concern demographic exposure only.
 
@@ -24,37 +41,6 @@ Section 21 calculates all 64 pairings and checks each against direct cohort inte
 
 ## Citation
 
-Hamam, H. (2026). Acquaintance formation and mortality: Crossover models and replication software for European and Asian contact surveys (1.2.0). Zenodo. https://doi.org/10.5281/zenodo.25614411
+Hamam, H. (2026). Acquaintance formation and mortality: Crossover models and replication software for European and Asian contact surveys (1.3.0). Zenodo. https://doi.org/10.5281/zenodo.25615915
 
 MIT applies to original code. Third-party data remain under their respective terms.
-
-File guide
-CITATION.cff contains the software citation. LICENSE covers the original software.
-DR_Crossovers.ipynb is the primary notebook. run.py runs its cells in sequence.
-requirements.txt lists dependencies. draw_overview.py draws the opening diagram.
-stability.py reproduces the stability calculation from reader.json. audit.py checks tabulated estimates.
-README.md gives instructions. reference.zip contains the following aggregate files.
-factorial.csv — encounter,mortality,age,adult_median,gap80,residual
-factorial_bootstrap.csv — encounters,mortality,interaction,capped
-reader.json — annual deceased fractions
-results.json — core estimates and diagnostics
-results_mechanism.json — extended survey, age gap and influence results
-signed_radius.csv — signed_radius
-stability.csv — error,F_early,F_late,M_early,M_late,min_gap,max_gap
-table_age_gap.csv — group,t_star,adult_median,deviation,median_gap,median_gap_80,predicted,error,error_80
-table_components.csv — group,component,years,lo,hi
-table_contact_types.csv — rule,contacts,t_star,lo,hi,surv_from20
-table_country_own.csv — country,participants,first_contacts,rate_per_day,bands_pooled_mix,t_star,t_star_lo,t_star_hi,median,surv_from20,mean_age_met_20_79,late_rate_ratio
-table_external.csv — survey,version,participants,first_contacts,participants_60,contacts_60,contacts_75,late_ratio,t_star,lo,hi,median,adult_median,surv_from20,t_star_common,lo_common,hi_common
-table_kernel.csv — band,participants,first_time_contacts,rate_per_day,mean_age_met,sd_age_met
-table_kin.csv — parent_age,K,t_star,shift,surv_from20
-table_map_monte_carlo.csv — delta,r,p_cross,se,deterministic,diff
-table_monte_carlo.csv — K,sigma2,n,p_cross,se,p_cross_all_births,p_early,tau_q10,tau_q25,tau_median,tau_q75,tau_q90,p_any_reversal,mean_reversals,p_sustained_reversal,p_majority_at_death,p_majority_at_death_given_cross,mean_years_in_majority_given_cross,mean_years_after_first_crossing
-table_reach.csv — term,estimate,lower,upper
-table_regimes.csv — code,year,e0,median,adult_median,t_star,surv_from20
-table_retention.csv — step,ratio,earliest,latest,share_min,share_max
-table_retention_bootstrap.csv — earliest,latest
-table_sensitivity.csv — group,label,t_star,median,surv_from20,P80
-table_sex.csv — observer,participants,first_contacts,share_women_met,t_star,median,e0,surv_from20,P80,late_rate_ratio,t_star_both_sex_table,t_star_lo,t_star_hi
-table_timing_mixing.csv — timing,mixing,t_star,P80,surv_from20
-table_validation.csv — age,observers_alive,N_sim,N_int,D_sim,D_int,N_rel_err,D_rel_err
