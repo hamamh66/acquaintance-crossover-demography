@@ -1,5 +1,5 @@
-numpy==2.5.4
-pandas==3.1.0
+numpy==2.5.3
+pandas==3.0.5
 matplotlib==3.11.2
 reportlab>=4
 rdata

@@ -1,5 +1,5 @@
 # Author: Habib Hamam
-"""Rebuild the area-proportional schematic with Python and ReportLab."""
+"""Area-proportional diagram of the baseline model at ages 10 and 85 (750 acquaintances by age 80)."""
 from pathlib import Path
 from math import sqrt
 from reportlab.pdfbase import pdfmetrics
@@ -12,7 +12,7 @@ from reportlab.lib.colors import HexColor
 out=Path(__file__).resolve().parent/'Figures'/'Lifetime_network.pdf'
 out.parent.mkdir(exist_ok=True)
 c=Canvas(str(out),pagesize=(660,378))
-c.setTitle('Lifetime acquaintances at ages 10 and 70 | Illustrative example')
+c.setTitle('Lifetime acquaintances at ages 10 and 85, baseline model')
 ink='#163146'
 sea='#B3E1DC'
 rust='#D68155'
@@ -45,11 +45,11 @@ def person(x,y,old):
         path(ink,(-21,16),(-27,34,-10,42,4,39),(15,43),(13,38),(24,36,24,23,20,16))
         path(sea,(-14,-7),(0,-16),(14,-7),(0,-22))
     c.restoreState()
-for x,age,n,l in [(170,10,100,95),(490,70,500,180)]:
-    label(x,351,('(a)   Age 10' if age==10 else '(b)   Age 70'),19,ink,True)
+for x,age,n,l in [(170,10,63,62),(490,85,767,357)]:
+    label(x,351,('(a)   Age 10' if age==10 else '(b)   Age 85'),19,ink,True)
     label(x,329,f'{n} people known by this age',15)
     dot(x,197,120,rust);dot(x,197,120*sqrt(l/n),sea)
-    person(x,198,age==70)
+    person(x,198,age==85)
     label(x,51,f'{l} living ({l/n:.0%})',17,'#105E59',True)
     label(x,28,f'{n-l} deceased ({(n-l)/n:.0%})',17,'#974122',True)
 c.showPage();c.save()
